@@ -1,5 +1,47 @@
 # Sub-agent-orchestrator
 
+一款面向 Antigravity 的子代理编排插件：将后端开发、配置修改、依赖管理与全部构建/测试命令托管给本机 **Codex CLI** 或 **DSH（DeepSeek Harness）**，让 Antigravity 专注于需求梳理、前端 UI 设计与只读代码审查。
+
+## 核心特性
+
+- **双引擎编排**：按对话切换 `Codex CLI` 与 `DSH`，独立保留续作线程；支持模型、思考程度、沙箱模式与 DSH 单轮思考熔断配置。
+- **按对话隔离的守卫边界**：通过 `PreToolUse` 钩子强制隔离读写权限，新对话默认关闭托管；托管开启后默认纯只读，可按对话独立开启「前端 UI 设计」放行前端白名单文件。
+- **可视化 MCP App 控制台**：同时提供左侧全局总览页（支持自定义拖拽定位的持久化顶部横幅）与右侧对话侧边栏，支持多对话切换自动跟随与托管会话集中管理。
+- **额度、余额与峰谷价监控**：面板内置 Codex 额度监控、DeepSeek 余额/本地账本，以及北京时间工作日峰谷价与法定节假日倒计时。
+- **任务队列与返工闭环**：支持实时任务流、分页历史记录、逐文件 Diff 审查、审查裁决及返工单原单互跳。
+
+## 快速安装（Windows）
+
+> 当前原生支持 **Windows**（`PreToolUse` 守卫使用 Windows PowerShell 执行 `hooks/guard.ps1`）。
+
+### 前置要求
+
+- Windows 10 / 11 + Antigravity
+- Node.js 22.16 及以上、npm、Windows PowerShell
+- 已安装并登录 [Codex CLI](https://github.com/openai/codex)（在终端运行 `codex --version` 可正常返回），或已安装 DSH
+
+### 安装步骤
+
+1. 克隆仓库并安装依赖：
+
+```powershell
+git clone https://github.com/SinnerBaby/sub-agent-orchestrator.git
+cd sub-agent-orchestrator
+npm.cmd install
+```
+
+2. 构建并同步到 Antigravity 插件目录（默认 `%USERPROFILE%\.gemini\config\plugins\sub-agent-orchestrator`）：
+
+```powershell
+npm.cmd run sync
+```
+
+该脚本会自动完成前后端构建、复制运行文件，并在目标插件目录执行 `npm ci --omit=dev` 安装生产依赖。
+
+3. **重启 Antigravity** 使 `hooks.json` 生效，在插件管理器中确认 `Sub-agent-orchestrator` 已启用即可开始使用。
+
+## 托管模式与协作边界
+
 开启托管后，Antigravity 对工作区默认纯只读（`allowFrontendEdits` 默认关闭）。需要直接设计前端 UI 时，在控制台顶部托管栏为当前对话打开「前端 UI 设计」，无需关闭托管。全局设置中的 `defaultAllowFrontendEdits` 仅决定新对话的初始值，已保存的对话保留各自设置，缺少该字段的历史对话按关闭处理。
 
 关闭时，所有项目修改都须通过 `codex_dispatch` 交给本机 CLI（默认 Codex，可选 DSH）。开启后，后端、配置、依赖变更、项目文件删除及所有构建、类型检查和测试仍由 CLI 执行。守卫仅放行只读白名单命令，当前对话的产物目录内始终可写入和删除文件。
