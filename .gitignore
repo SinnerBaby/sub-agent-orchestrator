@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.local-data/
+*.log
+node-compile-cache/
+.env*
+plugin_data/
+*.bak
+.orchestrator-*
+.sync-test-*

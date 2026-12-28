@@ -1,0 +1,12 @@
+{
+  "name": "sub-agent-orchestrator",
+  "displayName": "Sub-agent-orchestrator",
+  "version": "0.1.0",
+  "description": "Orchestrate local Codex CLI (codex exec) for all coding and execution tasks with selectable model and reasoning effort, a shadcn/ui-inspired MCP App console, and strict per-conversation read-only enforcement.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "开启本对话的 Codex 托管模式，先让我选择模型和思考程度",
+    "打开 Codex 控制台查看本对话的托管状态与历史派单",
+    "关闭本对话的 Codex 托管模式，恢复普通模式"
+  ]
+}
